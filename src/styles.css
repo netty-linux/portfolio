@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --bg: #0a0a0a;
   --bg-soft: #111;
@@ -553,4 +555,187 @@ body.demo-contact .part { display: none; }
 @media (max-width: 760px) {
   .contact-channels { grid-template-columns: 1fr; }
   .contact-channels a + a { border-left: 0; padding-left: 0; }
+}
+
+/* ===== Animação nível template original (2026-12-26) ===== */
+.cursor-follower {
+  position: fixed; left: 0; top: 0; z-index: 90; width: 14px; height: 14px;
+  border-radius: 999px; background: var(--lime); pointer-events: none;
+  mix-blend-mode: difference; transition: width 0.25s ease, height 0.25s ease;
+}
+.cursor-follower.hot { width: 52px; height: 52px; }
+@media (pointer: coarse) { .cursor-follower { display: none; } }
+
+.hero-scroll { position: relative; height: 250svh; }
+.hero-sticky {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.three-nodes { position: absolute; inset: 0; z-index: 0; opacity: 0.9; }
+.three-nodes canvas { display: block; }
+.hero-zoom {
+  position: relative; z-index: 2; display: flex; justify-content: center;
+  transform-origin: 54% 74%; will-change: transform, opacity;
+}
+.avatar-head {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  clip-path: ellipse(21% 15% at 50% 17%); transition: transform 0.18s ease-out;
+  pointer-events: none;
+}
+.hero-scroll-hint {
+  position: absolute; z-index: 3; left: 50%; bottom: 36px; transform: translateX(-50%);
+  font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--muted);
+  animation: hint-bob 1.8s ease-in-out infinite; white-space: nowrap;
+}
+body.demo .hero-scroll, body.demo-works .hero-scroll, body.demo-services .hero-scroll,
+body.demo-process .hero-scroll, body.demo-about .hero-scroll, body.demo-contact .hero-scroll { display: none; }
+
+/* Voo pelos sites + painéis de projeto */
+.featured { height: 640svh; }
+.featured-sticky { perspective: 1200px; }
+.fly-field { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+.fly-card {
+  position: absolute; width: clamp(150px, 17vw, 270px); aspect-ratio: 4 / 3;
+  object-fit: cover; object-position: top; border-radius: 14px;
+  border: 1px solid var(--line); box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  will-change: transform, opacity;
+}
+.fly-word {
+  position: absolute; left: 50%; top: 50%; z-index: 20; text-align: center;
+  font-family: "JetBrains Mono", monospace; font-size: clamp(20px, 3.2vw, 42px);
+  line-height: 1.35; color: var(--text); white-space: nowrap;
+}
+.fly-word em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.25em; }
+.project-panel {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(84px, 12svh, 120px) clamp(20px, 5vw, 72px) clamp(30px, 6svh, 56px);
+  max-width: 1420px; margin: 0 auto; width: 100%;
+  will-change: transform, opacity; transform-style: preserve-3d;
+}
+.panel-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: clamp(18px, 3.5svh, 34px); }
+.panel-head .project-index, .panel-head .project-status { position: static; }
+.panel-head .project-status { margin-left: auto; }
+.panel-head h3 {
+  font-family: "Clash Display", "Inter", sans-serif; font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 64px); letter-spacing: -0.02em; line-height: 1;
+}
+.panel-head .project-tag { margin-top: 0; }
+.panel-stage { position: relative; }
+.browser-mock {
+  border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  background: #101010; box-shadow: 0 50px 100px rgba(0,0,0,0.55);
+  width: min(980px, 88%);
+}
+.browser-bar {
+  display: flex; align-items: center; gap: 7px; padding: 11px 16px;
+  background: rgba(255,255,255,0.05); border-bottom: 1px solid var(--line);
+}
+.browser-bar span { width: 11px; height: 11px; border-radius: 999px; background: #3a3a3a; }
+.browser-bar span:first-child { background: var(--lime); }
+.browser-bar em {
+  margin-left: 14px; font-family: "JetBrains Mono", monospace; font-style: normal;
+  font-size: 12.5px; color: var(--muted);
+}
+.browser-screen { aspect-ratio: 16 / 8.6; overflow: hidden; }
+.browser-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.panel-pan { animation: panel-pan 9s ease-in-out infinite alternate; }
+.panel-pan.slow { animation-duration: 12s; }
+@keyframes panel-pan {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.14) translateY(-4.5%); }
+}
+.phone-mock {
+  position: absolute; right: 0; bottom: -26px; width: clamp(130px, 15vw, 205px);
+  aspect-ratio: 9 / 18.5; border: 3px solid #333; border-radius: 30px; overflow: hidden;
+  background: #000; box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  transform: rotate(2deg);
+}
+.phone-mock img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.panel-foot {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+  margin-top: clamp(30px, 5svh, 48px); border-top: 1px solid var(--line); padding-top: 20px;
+}
+.panel-foot p { color: var(--muted); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.6; max-width: 62ch; }
+.panel-count { font-family: "JetBrains Mono", monospace; color: var(--muted); white-space: nowrap; }
+.panel-dots {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; gap: 9px; z-index: 30;
+}
+.panel-dots span {
+  width: 8px; height: 8px; border-radius: 999px; background: var(--line);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.panel-dots span.on { background: var(--lime); transform: scale(1.5); }
+.project-grid, .zoom-phone { display: none; }
+
+/* Marquee de trabalhos */
+.marquee-wrap {
+  margin: 0 calc(clamp(20px, 4vw, 64px) * -1) clamp(44px, 7svh, 72px);
+  overflow: hidden; display: grid; gap: 14px;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-row { overflow: hidden; }
+.marquee-track {
+  display: flex; gap: 14px; width: max-content;
+  animation: marquee 34s linear infinite;
+}
+.marquee-row.reverse .marquee-track { animation-direction: reverse; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.marquee-track img {
+  width: clamp(190px, 20vw, 300px); aspect-ratio: 4 / 2.9; object-fit: cover;
+  object-position: top; border-radius: 14px; border: 1px solid var(--line);
+}
+.marquee-word {
+  display: grid; place-items: center; width: clamp(190px, 20vw, 300px); aspect-ratio: 4 / 2.9;
+  border-radius: 14px; border: 1px solid var(--line);
+  font-family: "Clash Display", "Inter", sans-serif; font-weight: 700; font-size: 30px;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Serviços com chip na palavra */
+.service-chip {
+  display: inline-block; vertical-align: baseline;
+  width: 1.9em; height: 0.78em; object-fit: cover; object-position: top;
+  border-radius: 999px; margin: 0 0.06em; transform: translateY(0.08em);
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.service-head:hover .service-chip, .service-row.open .service-chip { width: 3.1em; }
+.service-price {
+  font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 760px) { .service-price { display: none; } }
+
+/* Curva do processo */
+.process { position: relative; }
+.process-curve {
+  position: absolute; left: 46%; top: 0; height: 100%; width: 120px;
+  z-index: 0; pointer-events: none; opacity: 0.8;
+}
+.process-curve path { stroke: var(--lime); stroke-width: 0.7; }
+.process-side, .process-list { position: relative; z-index: 1; }
+@media (max-width: 900px) { .process-curve { left: auto; right: 6px; width: 60px; } }
+
+/* Contato com personagem e nome gigante */
+.contact { position: relative; overflow: hidden; }
+.contact-avatar {
+  position: absolute; right: -6%; bottom: 0; height: min(62svh, 560px);
+  opacity: 0.95; pointer-events: none;
+  filter: drop-shadow(0 30px 50px rgba(0,0,0,0.55));
+}
+.contact-giant {
+  font-family: "Nunito Sans", sans-serif; font-weight: 900; letter-spacing: -0.04em;
+  font-size: clamp(72px, 15.5vw, 250px); line-height: 0.95; text-align: left;
+  margin-top: clamp(56px, 10svh, 110px); white-space: nowrap;
+  background: linear-gradient(to bottom, var(--text) 55%, transparent 130%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.contact-channels { position: relative; z-index: 1; }
+@media (max-width: 760px) {
+  .contact-avatar { opacity: 0.32; right: -26%; }
+  .browser-mock { width: 100%; }
+  .phone-mock { width: 104px; bottom: -14px; }
+  .panel-foot p { font-size: 14.5px; }
+  .hero-scroll-hint { bottom: 112px; }
 }
